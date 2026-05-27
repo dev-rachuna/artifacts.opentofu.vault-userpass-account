@@ -25,12 +25,6 @@ variable "userpass_mount" {
   }
 }
 
-variable "manage_userpass_auth_backend" {
-  type        = bool
-  description = "Whether this module should create the userpass auth backend. Set true in only one module instance."
-  default     = true
-}
-
 variable "password_length" {
   type        = number
   description = "Generated password length"

@@ -30,7 +30,6 @@ No modules.
 | ---- | ---- |
 | [null_resource.userpass_policies](https://registry.terraform.io/providers/hashicorp/null/3.3.0/docs/resources/resource) | resource |
 | [random_password.this](https://registry.terraform.io/providers/hashicorp/random/3.9.0/docs/resources/password) | resource |
-| [vault_auth_backend.userpass](https://registry.terraform.io/providers/hashicorp/vault/5.9.0/docs/resources/auth_backend) | resource |
 | [vault_generic_endpoint.this](https://registry.terraform.io/providers/hashicorp/vault/5.9.0/docs/resources/generic_endpoint) | resource |
 | [vault_kv_secret_v2.keep](https://registry.terraform.io/providers/hashicorp/vault/5.9.0/docs/resources/kv_secret_v2) | resource |
 | [vault_kv_secret_v2.password](https://registry.terraform.io/providers/hashicorp/vault/5.9.0/docs/resources/kv_secret_v2) | resource |
@@ -41,7 +40,6 @@ No modules.
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_default_password_kv_path"></a> [default\_password\_kv\_path](#input\_default\_password\_kv\_path) | KV path where the generated initial password is stored | `string` | n/a | yes |
-| <a name="input_manage_userpass_auth_backend"></a> [manage\_userpass\_auth\_backend](#input\_manage\_userpass\_auth\_backend) | Whether this module should create the userpass auth backend. Set true in only one module instance. | `bool` | `true` | no |
 | <a name="input_password_length"></a> [password\_length](#input\_password\_length) | Generated password length | `number` | `24` | no |
 | <a name="input_policies"></a> [policies](#input\_policies) | Vault policies to assign in addition to the generated user KV policy | `list(string)` | `[]` | no |
 | <a name="input_policy_name"></a> [policy\_name](#input\_policy\_name) | Generated RW policy name. {{username}} is replaced with username. | `string` | `"users-{{username}}"` | no |

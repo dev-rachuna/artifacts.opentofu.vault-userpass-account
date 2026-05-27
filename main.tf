@@ -8,13 +8,6 @@ locals {
   user_policies = concat(var.policies, [vault_policy.kv_rw.name])
 }
 
-resource "vault_auth_backend" "userpass" {
-  count = var.manage_userpass_auth_backend ? 1 : 0
-
-  type = "userpass"
-  path = local.userpass_path
-}
-
 resource "vault_policy" "kv_rw" {
   name   = replace(var.policy_name, "{{username}}", var.username)
   policy = <<-EOF
@@ -59,8 +52,6 @@ resource "vault_generic_endpoint" "this" {
   lifecycle {
     ignore_changes = [data_json]
   }
-
-  depends_on = [vault_auth_backend.userpass]
 }
 
 resource "null_resource" "userpass_policies" {
